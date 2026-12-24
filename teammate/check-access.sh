@@ -4,7 +4,7 @@
 cd "$(dirname "$0")"
 ok=1
 [[ "$(cat secrets/cf-id)" =~ ^[0-9a-f]{32}\.access$ ]] && echo "Client ID:     format OK" || { ok=; echo "Client ID:     WRONG FORMAT ($(wc -c < secrets/cf-id | tr -d ' ') characters; expected 39, ending in .access)"; }
-[[ "$(cat secrets/cf-secret)" =~ ^[0-9a-f]{64}$ ]] && echo "Client Secret: format OK" || { ok=; echo "Client Secret: WRONG FORMAT ($(wc -c < secrets/cf-secret | tr -d ' ') characters; expected 64, only 0-9 and a-f)"; }
+[[ "$(cat secrets/cf-secret)" =~ ^(cfast_[0-9A-Za-z]{48}|[0-9a-f]{64})$ ]] && echo "Client Secret: format OK" || { ok=; echo "Client Secret: WRONG FORMAT ($(wc -c < secrets/cf-secret | tr -d ' ') characters; expected 54 starting with cfast_, or 64 for older tokens)"; }
 # URL is only overridden in tests
 fetch() { if [ -n "$URL" ]; then curl "$@" "$URL"; else docker compose -f compose.yml exec -T -u agent teammate curl "$@" http://127.0.0.1:19700/api/config; fi; }
 head=$(fetch -s -m 20 -o /dev/null -D - | tr -d '\r')
