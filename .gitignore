@@ -1,0 +1,5 @@
+.env
+teammate/secrets/*
+!teammate/secrets/.gitkeep
+state/
+bin/

@@ -1,0 +1,5 @@
+  - hostname: multica.pilote-home.net
+    path: ^/(ws|api/daemon/ws|collab)$
+    service: http://localhost:8060
+  - hostname: multica.pilote-home.net
+    service: http://localhost:3000

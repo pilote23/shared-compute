@@ -1,0 +1,20 @@
+name: shared-compute
+services:
+  teammate:
+    build:
+      context: ..
+      dockerfile: teammate/Dockerfile
+    hostname: shared-compute        # stable, so Multica keeps recognising this machine
+    init: true
+    restart: unless-stopped
+    environment:
+      UPSTREAM: https://multica.pilote-home.net
+      DEVICE_NAME: ${DEVICE_NAME:?set DEVICE_NAME, for example hadrien-mac}
+    volumes:
+      - home:/home/agent            # logins and work folders
+      - ./secrets:/root/cf:ro       # cf-id and cf-secret
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, SETPCAP, KILL]   # for the entrypoint; dropped before the daemon and proxy start
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  home:
