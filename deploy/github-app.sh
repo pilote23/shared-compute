@@ -3,7 +3,7 @@
 #   ./github-app.sh ~/key.pem
 # Asks for the values, shows no secret, and deletes the key file once it is saved.
 set -euo pipefail
-D=${DIR:-/opt/multica}; pem=${1:?path to the private key file (.pem)}
+D=${DIR:-/opt/multica}; pem=$(realpath "${1:?path to the private key file (.pem)}")
 openssl pkey -in "$pem" -noout 2>/dev/null || { echo "$pem is not a valid private key"; exit 1; }
 if grep -q '^GITHUB_APP_ID=' "$D/.env"; then echo "GitHub settings are already in $D/.env: edit that file instead"; exit 1; fi
 read -rp  "App slug (end of https://github.com/apps/...): " slug
