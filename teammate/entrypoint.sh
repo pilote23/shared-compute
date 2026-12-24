@@ -13,7 +13,8 @@ as cfproxy env -i LISTEN=127.0.0.1:19700 UPSTREAM="$UPSTREAM" \
   CF_ACCESS_CLIENT_ID_FILE=/run/cf/cf-id CF_ACCESS_CLIENT_SECRET_FILE=/run/cf/cf-secret /usr/local/bin/cf-proxy &
 
 daemon() {
-  until as agent env HOME=/home/agent multica auth status >/dev/null 2>&1; do
+  # Not "multica auth status": it exits 0 even without a login.
+  until grep -qs '"token"' /home/agent/.multica/config.json; do
     echo "waiting for the Multica login (see teammate/README.md)"; sleep 15
   done
   exec setpriv --reuid=agent --regid=agent --clear-groups --no-new-privs --inh-caps=-all --bounding-set=-all \
